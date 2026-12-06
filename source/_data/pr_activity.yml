@@ -1,0 +1,40 @@
+# Public GitHub PRs authored by Phoenix500526, grouped by target repository.
+as_of: "2026-12-06"
+since: "2022-07-31"
+repositories:
+  consensus:
+    xline-kv/Xline: 128
+    databendlabs/openraft: 104
+    xline-kv/xline-operator: 18
+    xline-kv/curp-proto: 6
+    datenlord/raft_kv_training: 4
+    Phoenix500526/Xline: 1
+    xline-kv/go-xline: 1
+    xline-kv/xline-proto: 1
+  agents:
+    apache/maka: 23
+    0xPlaygrounds/rig: 10
+  data:
+    apache/arrow-rs: 52
+    apache/datafusion: 37
+    linsoss/doris-operator: 4
+    apache/datasketches-rust: 3
+    Phoenix500526/arrow-rs: 3
+    substrait-io/substrait-packaging: 1
+  ebpf:
+    bpftrace/bpftrace: 28
+    libbpf/libbpf-rs: 4
+    Phoenix500526/bpftrace: 3
+    rust-bpf/rust-bcc: 1
+    libbpf/libbpf: 1
+    iovisor/bcc: 1
+  other:
+    la10736/rstest: 3
+    xorbitsai/inference: 2
+    skyzh/tiny-llm: 2
+    yanfeizhang/deep_linux_network_tests: 1
+    cncf/foundation: 1
+    karmada-io/website: 1
+    iamnotaturtle/auto-gofmt: 1
+    fast/fastrace: 1
+    apache/asyncband: 1

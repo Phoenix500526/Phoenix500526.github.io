@@ -14,14 +14,85 @@ block content
           a(href='mailto:Phoenix500526@163.com') 邮箱 ↗
           a(href='https://twitter.com/Lancelo92664230') Twitter / X ↗
       img.ph-about-avatar(src=url_for(theme.avatar.img) alt='Phoenix 的蓝帽小狗头像' width='160' height='160')
-    .ph-about-body
-      nav.ph-about-nav(aria-label='开源贡献分区')
-        p.ph-eyebrow OPEN SOURCE
-        h2 开源贡献
-        a(href='#consensus') 分布式系统与共识
-        a(href='#agents') AI Agent 系统
-        a(href='#data') 数据基础设施
-        a(href='#ebpf') eBPF 与内核
-        a(href='#other') 其他贡献
-        a.ph-about-all(href='https://github.com/Phoenix500526?tab=overview') GitHub 上的更多记录 ↗
-      .ph-contributions(lang='en')!= page.content
+    section.ph-work#contributions(aria-labelledby='work-title')
+      header.ph-work-header
+        div
+          p.ph-eyebrow OPEN SOURCE
+          h2#work-title.about-ui 开源贡献
+      - const activity = site.data.pr_activity
+      - const keys = Object.keys(page.domains)
+      - const repos = activity.repositories
+      - const counts = Object.fromEntries(keys.map(key => [key, Object.values(repos[key]).reduce((a, b) => a + b, 0)]))
+      - const total = Object.values(counts).reduce((a, b) => a + b, 0)
+      - const largest = Math.max(...Object.values(counts))
+      .ph-work-overview
+        p.ph-work-stats
+          span.about-ui 累计发起
+          strong= total
+          span.about-ui 个公开 PR
+          time(datetime=activity.since)
+            span.about-ui 始于
+            |  #{activity.since}
+          time(datetime=activity.as_of)
+            span.about-ui 统计于
+            |  #{activity.as_of}
+        a.about-ui(href='https://github.com/search?q=is%3Apr+is%3Apublic+author%3APhoenix500526&type=pullrequests') 查看 GitHub PR ↗
+      - const nodes = keys.map((key, index) => ({ key, x: (index + 0.5) * 100 / keys.length, y: [53, 34, 67, 42, 60][index % 5] }))
+      .ph-map(hidden)
+        .ph-map-caption
+          strong.about-ui 贡献星图
+          span.about-ui 点击节点筛选领域
+          span.ph-map-context
+        .ph-map-plot
+          svg(viewBox='0 0 100 100' preserveAspectRatio='none' aria-hidden='true')
+            polyline(points=nodes.map(node => node.x + ',' + node.y).join(' ') fill='none' vector-effect='non-scaling-stroke')
+          each node in nodes
+            - const size = 36 + 32 * Math.sqrt(counts[node.key] / largest)
+            - const sample = Object.keys(repos[node.key]).slice(0, 3).join(' · ')
+            button.ph-map-node(type='button' data-domain=node.key data-projects=sample aria-pressed='false' style={'--node-size': size + 'px', left: node.x + '%', top: node.y + '%'})
+              span.ph-map-count= counts[node.key]
+              span.ph-map-label.about-ui= page.domains[node.key]
+        .ph-map-bar(aria-hidden='true')
+          each key in keys
+            span(data-segment=key style={'flex-grow': counts[key]})
+      .ph-work-filters(hidden role='group' aria-labelledby='work-title')
+        button(type='button' data-domain='all' aria-pressed='true')
+          span.about-ui 全部
+          small= total
+        each label, key in page.domains
+          button(type='button' data-domain=key aria-pressed='false')
+            span.about-ui= label
+            small= counts[key]
+      .ph-work-grid(lang='en')
+        each project in page.projects
+          article.ph-work-card(data-topic=project.domain)
+            h3
+              a(href=project.url)= project.name
+            .ph-project-meta
+              if project.role_url
+                a.ph-project-role(href=project.role_url)= project.role
+              else
+                span.ph-project-role= project.role
+              span= project.period
+            p.ph-project-summary= project.summary
+            if project.mailing_list_url || project.prs_url
+              .ph-project-sources
+                if project.mailing_list_url
+                  a(href=project.mailing_list_url) View my kernel mailing list posts ↗
+                else
+                  a(href=project.prs_url) View my PRs on GitHub ↗
+            else if project.more && project.more.length
+              details.ph-project-more
+                summary= project.more.length + (project.more.length === 1 ? ' more contribution' : ' more contributions')
+                ul
+                  each contribution in project.more
+                    li= contribution
+            if project.verification || project.sources
+              footer.ph-work-proof
+                if project.verification
+                  div= project.verification
+                if project.sources
+                  .ph-project-sources
+                    each source in project.sources
+                      a(href=source.url)= source.label
+    script(src=url_for('js/about-work.js') defer)
