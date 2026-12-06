@@ -78,7 +78,7 @@
     '分布式系统与共识': 'Distributed systems & consensus', 'AI Agent 系统': 'AI agent systems',
     '数据基础设施': 'Data infrastructure', 'eBPF 与内核': 'eBPF & the kernel', '其他贡献': 'Other contributions',
     '贡献星图': 'Contribution map', '点击节点筛选领域': 'Select a domain to filter',
-    '累计发起': 'Opened', '个公开 PR': 'public PRs', '始于': 'Since', '统计于': 'As of', '查看 GitHub PR ↗': 'View GitHub PRs ↗',
+    '累计发起': 'Opened', '个公开 PR': 'public PRs', '始于': 'Since', '查看 GitHub PR ↗': 'View GitHub PRs ↗',
     '全部': 'All', '个项目': 'projects', '个领域': 'domains', '更新于': 'Updated',
     '项目详情': 'Project details', '完整项目经历': 'Project history',
     'GitHub 上的更多记录 ↗': 'More on GitHub ↗',

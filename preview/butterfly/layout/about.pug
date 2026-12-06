@@ -16,9 +16,7 @@ block content
       img.ph-about-avatar(src=url_for(theme.avatar.img) alt='Phoenix 的蓝帽小狗头像' width='160' height='160')
     section.ph-work#contributions(aria-labelledby='work-title')
       header.ph-work-header
-        div
-          p.ph-eyebrow OPEN SOURCE
-          h2#work-title.about-ui 开源贡献
+        h2#work-title.about-ui 开源贡献
       - const activity = site.data.pr_activity
       - const keys = Object.keys(page.domains)
       - const repos = activity.repositories
@@ -33,9 +31,6 @@ block content
           time(datetime=activity.since)
             span.about-ui 始于
             |  #{activity.since}
-          time(datetime=activity.as_of)
-            span.about-ui 统计于
-            |  #{activity.as_of}
         a.about-ui(href='https://github.com/search?q=is%3Apr+is%3Apublic+author%3APhoenix500526&type=pullrequests') 查看 GitHub PR ↗
       - const nodes = keys.map((key, index) => ({ key, x: (index + 0.5) * 100 / keys.length, y: [53, 34, 67, 42, 60][index % 5] }))
       .ph-map(hidden)
@@ -67,14 +62,15 @@ block content
       .ph-work-grid(lang='en')
         each project in page.projects
           article.ph-work-card(data-topic=project.domain)
-            h3
-              a(href=project.url)= project.name
+            .ph-project-heading
+              h3
+                a(href=project.url)= project.name
+              span.ph-project-period= project.period
             .ph-project-meta
               if project.role_url
                 a.ph-project-role(href=project.role_url)= project.role
               else
                 span.ph-project-role= project.role
-              span= project.period
             p.ph-project-summary= project.summary
             if project.mailing_list_url || project.prs_url
               .ph-project-sources
