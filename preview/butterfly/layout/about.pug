@@ -43,13 +43,14 @@ block content
           strong.about-ui 贡献星图
           span.about-ui 点击节点筛选领域
           span.ph-map-context
+            each key in keys
+              span(data-domain=key)= Object.keys(repos[key]).slice(0, 3).join(' · ')
         .ph-map-plot
           svg(viewBox='0 0 100 100' preserveAspectRatio='none' aria-hidden='true')
             polyline(points=nodes.map(node => node.x + ',' + node.y).join(' ') fill='none' vector-effect='non-scaling-stroke')
           each node in nodes
             - const size = 36 + 32 * Math.sqrt(counts[node.key] / largest)
-            - const sample = Object.keys(repos[node.key]).slice(0, 3).join(' · ')
-            button.ph-map-node(type='button' data-domain=node.key data-projects=sample aria-pressed='false' style={'--node-size': size + 'px', left: node.x + '%', top: node.y + '%'})
+            button.ph-map-node(type='button' data-domain=node.key aria-pressed='false' style={'--node-size': size + 'px', left: node.x + '%', top: node.y + '%'})
               span.ph-map-count= counts[node.key]
               span.ph-map-label.about-ui= page.domains[node.key]
         .ph-map-bar(aria-hidden='true')

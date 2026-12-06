@@ -3,14 +3,13 @@
   const filters = work.querySelector('.ph-work-filters');
   const buttons = work.querySelectorAll('button[data-domain]');
   const map = work.querySelector('.ph-map');
-  const context = map.querySelector('.ph-map-context');
   const cards = work.querySelectorAll('[data-topic]');
 
-  const names = new Map(Array.from(map.querySelectorAll('[data-projects]'), node => [
-    node.dataset.domain, node.dataset.projects
+  const captions = new Map(Array.from(map.querySelectorAll('.ph-map-context [data-domain]'), caption => [
+    caption.dataset.domain, caption
   ]));
   function showProjects(domain) {
-    context.textContent = names.get(domain) || '';
+    captions.forEach((caption, key) => caption.classList.toggle('is-visible', key === domain));
   }
   let selected = 'all';
   map.querySelectorAll('button').forEach(button => {
@@ -29,7 +28,7 @@
   // Old /about/#data-style links now select the matching project cards.
   function followDomainLink() {
     const domain = location.hash.slice(1);
-    if (names.has(domain)) {
+    if (captions.has(domain)) {
       select(domain);
       filters.scrollIntoView();
     } else if (!domain || domain === 'contributions') {
