@@ -499,7 +499,7 @@ html[lang='en'] .ph-intro h1 { max-width: 980px; }
 .ph-map [data-domain=data], .ph-map [data-segment=data] { --tone: #9d8ab8; }
 .ph-map [data-domain=ebpf], .ph-map [data-segment=ebpf] { --tone: #ae9858; }
 .ph-map [data-domain=other], .ph-map [data-segment=other] { --tone: #7695ab; }
-.ph-map-node { position: absolute; transform: translate(-50%,-50%); padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.ph-map-node { position: absolute; translate: -50% -50%; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
 .ph-map-count { display: grid; place-items: center; width: var(--node-size); aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--tone); outline: 1px dashed color-mix(in srgb, var(--tone) 55%, transparent); outline-offset: 4px; background: var(--surface); font-family: monospace; }
 .ph-map-node:is(:hover,:focus-visible,[aria-pressed=true]) .ph-map-count { background: color-mix(in srgb,var(--tone) 25%,var(--surface)); outline: 2px solid var(--tone); }
 .ph-map-label { position: absolute; top: calc(100% + 9px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 14vw; line-height: 1.3; font-size: 12px; }
