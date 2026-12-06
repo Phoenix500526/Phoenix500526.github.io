@@ -70,6 +70,7 @@
     '读完一篇，出去走走。': 'A good read. Now, a little walk.',
     '慢慢走，慢慢想': 'Wander. Wonder.',
     '蓝帽小狗的城市散步': 'A city walk with the blue-hat dog',
+    '旋转小斜方截半立方体': 'Rotate the rhombicuboctahedron', '小斜方截半立方体': 'Rhombicuboctahedron',
     '蓝帽小狗沿着有树木、书店和路灯的像素街道散步': 'A blue-hat dog walks past trees, bookshops and streetlights on a pixel-art street',
     '你好，我是 Phoenix。': 'Hi, I’m Phoenix.', '邮箱 ↗': 'Email ↗',
     '我关注分布式系统、AI Agent、数据基础设施与 eBPF。参与开源、解决实际问题，是我学习和理解系统的方式。': 'I work on distributed systems, AI agents, data infrastructure and eBPF. Contributing to open source and solving real problems is how I learn and understand systems.',
@@ -134,7 +135,7 @@
     '#nav [aria-label]', '#nav [title]', '.ph-language-switch', '#sidebar-menus',
     '.ph-panel-close', '.ph-author [aria-label]', '.ph-author img', '.ph-author [title]',
     '.ph-webinfo time', '.ph-thread-diagram', '.ph-mobile-topics', '.ph-read-link',
-    '.ph-breadcrumb', '.ph-series-reading', '.ph-city-walk', '.ph-walk-scene',
+    '.ph-breadcrumb', '.ph-series-reading', '.ph-city-walk', '.ph-walk-scene', '.ph-polyhedron',
     '.ph-about-avatar', '.ph-about-nav', '.search-dialog', '.search-close-button',
     '.local-search-input input', '#rightside [title]', '.highlight-tools button', '.code-expand-btn'
   ].join(',');

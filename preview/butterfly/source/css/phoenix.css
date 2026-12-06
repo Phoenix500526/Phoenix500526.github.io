@@ -95,7 +95,36 @@ p { text-wrap: pretty; }
 #search-button .search { display: flex; align-items: center; gap: 9px; }
 #nav .ph-theme-toggle { min-width: 40px; min-height: 40px; border: 0; background: none; cursor: pointer; }
 #nav #toggle-menu { display: none; }
-.ph-intro { width: calc(100% - 56px); max-width: 1180px; margin: 0 auto; padding: 36px 0 30px; }
+.ph-intro { display: grid; grid-template-columns: minmax(0,1fr) 280px; align-content: center; column-gap: 30px; width: calc(100% - 56px); max-width: 1180px; margin: 0 auto; padding: 24px 0; }
+.ph-intro .ph-eyebrow { align-self: end; }
+.ph-intro h1 { grid-column: 1; }
+.ph-polyhedron { --frame-half: 59px; grid-area: 1 / 2 / span 2; place-self: center; display: grid; place-items: center; width: 160px; height: 160px; padding: 0; border: 0; background: transparent; perspective: calc(var(--frame-half) * 11); cursor: grab; touch-action: none; user-select: none; }
+.ph-polyhedron:active { cursor: grabbing; }
+.ph-polyhedron:disabled { opacity: 1; cursor: default; touch-action: auto; }
+.ph-polyhedron {
+  --frame-pitch: -27deg;
+  --frame-yaw: 32deg;
+  /* Undo rotateX(pitch) rotateY(yaw) on a fixed upper-left light (-.48, -.64, .6). */
+  --unpitched-z: calc(.64 * sin(var(--frame-pitch)) + .6 * cos(var(--frame-pitch)));
+  --light-y: calc(-.64 * cos(var(--frame-pitch)) + .6 * sin(var(--frame-pitch)));
+  --light-x: calc(-.48 * cos(var(--frame-yaw)) - var(--unpitched-z) * sin(var(--frame-yaw)));
+  --light-z: calc(-.48 * sin(var(--frame-yaw)) + var(--unpitched-z) * cos(var(--frame-yaw)));
+}
+.ph-polyhedron-solid { position: relative; width: calc(2 * var(--frame-half)); aspect-ratio: 1; transform-style: preserve-3d; transform: rotateX(var(--frame-pitch)) rotateY(var(--frame-yaw)); pointer-events: none; }
+.ph-print-defs { position: absolute; pointer-events: none; }
+.ph-print-panel { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; backface-visibility: hidden; }
+.ph-polyhedron { --frame-paper: #f4f3ef; --frame-ink: #343331; --frame-pencil: color-mix(in oklab, var(--frame-ink) 87%, var(--accent)); }
+[data-theme='dark'] .ph-polyhedron { --frame-paper: #e4e3e0; }
+.ph-print-panel {
+  --diffuse: clamp(0, calc(var(--nx) * var(--light-x) + var(--ny) * var(--light-y) + var(--nz) * var(--light-z)), 1);
+  --shade: calc(1 - var(--diffuse) * var(--light-exposure, 1));
+}
+.ph-print-inner { --light-exposure: .55; }
+.ph-print-reveal { --light-exposure: .8; }
+.ph-print-surface { fill: color-mix(in oklab, var(--frame-ink) calc(42% * var(--shade)), var(--frame-paper)); stroke: var(--frame-ink); stroke-width: 1.55; stroke-linejoin: round; }
+.ph-print-marks { opacity: calc(.32 + .68 * var(--shade)); }
+.ph-print-shading { opacity: calc(.65 * var(--shade) * var(--shade)); }
+.ph-print-accents { fill: none; stroke: var(--frame-pencil); stroke-width: .95; stroke-opacity: .75; stroke-linecap: round; }
 .ph-eyebrow { margin: 0 0 12px; color: var(--accent); font-size: 11px; letter-spacing: .10em; font-weight: 600; }
 .ph-intro .ph-eyebrow { letter-spacing: .16em; font-size: 10px; }
 .ph-intro h1 { margin: 0 0 13px; font: 400 34px/1.5 var(--serif); letter-spacing: -.025em; }
@@ -105,6 +134,7 @@ p { text-wrap: pretty; }
 #recent-posts.ph-home { width: calc(100% - 310px); min-width: 0; }
 #aside-content { width: 280px; flex-shrink: 0; padding: 0; }
 @media (min-width: 901px) {
+  #recent-posts.ph-home { flex: 1 1 0; }
   /* Match the featured heading's 34px line box and 16px bottom gap. */
   #recent-posts:has(.ph-featured) ~ #aside-content { padding-top: 50px; }
 }
@@ -332,6 +362,7 @@ p { text-wrap: pretty; }
   .ph-intro, .ph-footer { margin-left: 28px; margin-right: 28px; }
 }
 @media (max-width: 1000px) and (min-width: 901px) {
+  .ph-intro { grid-template-columns: minmax(0,1fr) 240px; column-gap: 24px; }
   #aside-content { width: 240px; }
   #recent-posts.ph-home, #post.ph-article { width: calc(100% - 264px); }
   #content-inner.layout { gap: 24px; }
@@ -340,6 +371,10 @@ p { text-wrap: pretty; }
   .ph-thread-diagram { padding: 20px 10px; }
 }
 @media (max-width: 900px) {
+  .ph-intro { grid-template-columns: minmax(0,1fr) 56px; column-gap: 8px; }
+  .ph-intro .ph-eyebrow { align-self: center; margin-bottom: 0; }
+  .ph-intro h1 { grid-column: 1 / -1; }
+  .ph-polyhedron { --frame-half: 18px; grid-area: 1 / 2; width: 56px; height: 56px; }
   #card-toc > .ph-panel-close { display: block; }
   #content-inner.layout { display: flex; flex-direction: column; gap: 28px; }
   #recent-posts.ph-home, #post.ph-article { width: 100%; }
