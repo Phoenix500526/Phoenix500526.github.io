@@ -1,25 +1,9 @@
 extends includes/layout.pug
 
 block content
-  - const byYear = new Map()
-  - page.posts.forEach(post => {
-  -   const year = date(post.date, 'YYYY')
-  -   if (!byYear.has(year)) byYear.set(year, [])
-  -   byYear.get(year).push(post)
-  - })
   #category.ph-book-contents
     a.ph-contents-back(href=url_for('categories/'))
       span(aria-hidden='true')= '← '
       span.ph-category-ui 分类
     h1= page.category.replace(/([a-zA-Z+])(?=[\u3400-\u9fff])/g, '$1 ')
-    each entry in Array.from(byYear)
-      section
-        h2= entry[0]
-        ul
-          each post in entry[1]
-            li
-              a.ph-contents-row(href=url_for(post.path))
-                span.ph-contents-title= post.title
-                span.ph-contents-leader(aria-hidden='true')
-                time(datetime=date_xml(post.date))= date(post.date, 'MM-DD')
-    include includes/pagination.pug
+    include includes/book-contents.pug

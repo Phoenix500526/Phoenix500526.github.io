@@ -1,0 +1,18 @@
+- const byYear = new Map()
+- page.posts.forEach(post => {
+-   const year = date(post.date, 'YYYY')
+-   if (!byYear.has(year)) byYear.set(year, [])
+-   byYear.get(year).push(post)
+- })
+each entry in Array.from(byYear)
+  section
+    if !page.year
+      h2= entry[0]
+    ul
+      each post in entry[1]
+        li
+          a.ph-contents-row(href=url_for(post.path))
+            span.ph-contents-title= post.title
+            span.ph-contents-leader(aria-hidden='true')
+            time(datetime=date_xml(post.date))= date(post.date, 'MM-DD')
+include pagination.pug

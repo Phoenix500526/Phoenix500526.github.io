@@ -4,6 +4,8 @@ updated_option: date
 timezone: Asia/Shanghai
 language: zh-CN
 deploy: false
+archive_generator:
+  per_page: 25
 search:
   path: search.json
   field: post

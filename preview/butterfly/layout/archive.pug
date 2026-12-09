@@ -1,0 +1,15 @@
+extends includes/layout.pug
+
+block content
+  #archive.ph-book-contents
+    if page.year
+      a.ph-contents-back(href=url_for(config.archive_dir + '/'))
+        span(aria-hidden='true')= '← '
+        span.ph-category-ui 归档
+    header.ph-archive-heading
+      if page.year
+        h1= [page.year, page.month, page.day].filter(Boolean).map(n => String(n).padStart(2, '0')).join('-')
+      else
+        h1.ph-category-ui 归档
+      small.ph-category-ui= '全部 ' + getArchiveLength() + ' 篇'
+    include includes/book-contents.pug
