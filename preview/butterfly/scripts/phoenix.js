@@ -51,15 +51,37 @@ hexo.extend.generator.register('phoenix-tags', () => ({
 hexo.extend.generator.register('phoenix-categories', () => ({
   path: 'categories/index.html', layout: 'category-index', data: { title: '分类', type: 'categories', aside: false, comments: false }
 }));
-hexo.extend.generator.register('phoenix-category-redirect', () => {
-  const target = encodeURI('/categories/skynet源码剖析/');
+const generateCategory = hexo.extend.generator.get('category');
+hexo.extend.generator.register('category', async function (locals) {
+  const routes = await generateCategory.call(this, locals);
+  const algorithms = locals.categories.findOne({ name: '算法笔记' });
+  if (!algorithms) return routes;
+
+  const perPage = 25;
+  const defaults = this.config.category_generator;
+  const config = { ...this.config, category_generator: { ...defaults, per_page: perPage } };
+  const pages = await generateCategory.call({ config }, { categories: [algorithms] });
+  const result = routes.filter(route => route.data.category !== algorithms.name);
+  for (const route of routes) {
+    if (route.data.category !== algorithms.name || route.data.current <= pages.length) continue;
+    // Point an old bookmark at the page containing its former first article.
+    const offset = (route.data.current - 1) * defaults.per_page;
+    const target = hexo.config.root + pages[Math.floor(offset / perPage)].path;
+    result.push(categoryRedirect(route.path, target, algorithms.name));
+  }
+  return result.concat(pages);
+});
+function categoryRedirect(path, destination, label) {
+  const target = encodeURI(destination);
   const canonical = new URL(target, hexo.config.url).href;
   const robots = hexo.config.butterfly_preview ? '<meta name="robots" content="noindex,nofollow">' : '';
   return {
-    path: 'categories/skynet码剖析/index.html',
-    data: `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><title>分类已迁移</title><link rel="canonical" href="${canonical}">${robots}<meta http-equiv="refresh" content="0;url=${target}"></head><body><p>分类已迁移至 <a href="${target}">skynet 源码剖析</a>。</p></body></html>`
+    path,
+    data: `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><title>分类已迁移</title><link rel="canonical" href="${canonical}">${robots}<meta http-equiv="refresh" content="0;url=${target}"></head><body><p>分类已迁移至 <a href="${target}">${label}</a>。</p></body></html>`
   };
-});
+}
+hexo.extend.generator.register('phoenix-category-redirect', () =>
+  categoryRedirect('categories/skynet码剖析/index.html', '/categories/skynet源码剖析/', 'skynet 源码剖析'));
 
 hexo.extend.helper.register('ph_featured', function () {
   const posts = this.site.posts.toArray();

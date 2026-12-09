@@ -552,6 +552,16 @@ html[lang='en'] .ph-intro h1 { max-width: 980px; }
 }
 
 .ph-category-index { width: 100%; min-width: 0; }
+#category.ph-book-contents { padding: clamp(18px, 3vw, 36px); }
+.ph-contents-back { color: var(--muted); font-size: 13px; }
+.ph-book-contents h1 { margin: 8px 0 18px; font: 500 clamp(28px, 3vw, 38px)/1.25 var(--serif); }
+.ph-book-contents h2 { margin: 16px 0 4px; padding-bottom: 5px; border-bottom: 1px solid var(--rule); color: var(--muted); font: 500 17px/1.4 var(--serif); }
+.ph-book-contents ul { list-style: none; margin: 0; padding: 0; }
+.ph-contents-row { display: flex; align-items: baseline; gap: .6em; padding: 6px 0; color: var(--ink); line-height: 1.5; }
+.ph-contents-title { min-width: 0; overflow-wrap: anywhere; }
+.ph-contents-leader { flex: 1 0 1em; align-self: flex-end; margin-bottom: .45em; border-bottom: 1px dotted var(--rule); }
+.ph-contents-row time { flex: none; align-self: flex-end; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.ph-contents-row:is(:hover, :focus-visible) .ph-contents-title { color: var(--accent); text-decoration: underline; }
 .ph-category-index h1 { margin: 0 0 28px; font: 500 clamp(32px, 4vw, 46px)/1.2 var(--serif); color: var(--ink); }
 .ph-catalog-grid {
   display: grid;
