@@ -1,0 +1,27 @@
+extends includes/layout.pug
+
+block content
+  - const topics = ph_topics()
+  - const series = topics.filter(topic => topic.series)
+  - const notebooks = site.categories.sort('name').toArray().filter(category => !series.some(topic => topic.name === category.name))
+  - const categories = series.map(topic => site.categories.findOne({name: topic.name})).concat(notebooks)
+  .ph-category-index
+    h1.ph-category-ui 分类
+    .ph-catalog-grid
+      each category in categories
+        - const topic = topics.find(topic => topic.name === category.name)
+        - const start = (topic && category.posts.findOne({title: topic.startTitle})) || category.posts.sort('date', 1).first()
+        .ph-shelf-slot
+          article.ph-catalog-card(id=category.name === '算法笔记' ? 'algorithm-notes' : undefined)
+            .ph-catalog-heading
+              h2: a.ph-catalog-link(href=url_for(category.path))= category.name.replace(/([a-zA-Z+])(?=[\u3400-\u9fff])/g, '$1 ')
+              span.ph-catalog-count
+                span.ph-category-ui= '全部 ' + category.length + ' 篇'
+                span(aria-hidden='true')  →
+            .ph-catalog-plate
+              include includes/catalog-diagram.pug
+            if start
+              .ph-catalog-copy
+                a.ph-catalog-start(href=url_for(start.path))
+                  small.ph-category-ui 推荐起读
+                  span= start.title

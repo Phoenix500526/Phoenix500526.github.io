@@ -15,13 +15,13 @@ const editorial = {
   '关于 C++ 的 lvalue、xvalue 和 prvalue': { cover: '/img/value-categories/expression-category-taxonomy.svg' }
 };
 const topics = [
-  { name: 'muduo源码剖析', label: 'muduo', description: '网络库的设计与实践', series: true },
-  { name: 'skynet源码剖析', label: 'skynet', description: '消息、服务与调度', series: true },
-  { name: 'Libevent源码阅读笔记', label: 'Libevent', description: '事件驱动，从例子开始', series: true },
-  { name: '算法笔记', label: '算法笔记', description: '拆解问题，理解方法' },
-  { name: 'C++沉思录', label: 'C++ 沉思录', description: '语言机制与工程思考' },
-  { name: '瑞士军刀', label: '工具笔记', description: '开发工具与方法' },
-  { name: '学而时嬉之', label: '学习与生活', description: '技术之外的思考' }
+  { name: 'muduo源码剖析', label: 'muduo', description: '网络库的设计与实践', series: true, startTitle: featuredTitles[0] },
+  { name: 'skynet源码剖析', label: 'skynet', description: '消息、服务与调度', series: true, startTitle: featuredTitles[1] },
+  { name: 'Libevent源码阅读笔记', label: 'Libevent', description: '事件驱动，从例子开始', series: true, startTitle: 'Libevent 源码阅读笔记(一)、从一个简单例子开始(上)' },
+  { name: '算法笔记', label: '算法笔记', description: '拆解问题，理解方法', startTitle: 'Leetcode 337. 打家劫舍 III（树形 dp）' },
+  { name: 'C++沉思录', label: 'C++ 沉思录', description: '语言机制与工程思考', startTitle: featuredTitles[2] },
+  { name: '瑞士军刀', label: '工具笔记', description: '开发工具与方法', startTitle: 'googletest测试框架初探' },
+  { name: '学而时嬉之', label: '学习与生活', description: '技术之外的思考', startTitle: '学习的奥义：刻意练习与相关方法' }
 ];
 
 hexo.extend.filter.register('before_post_render', data => {
@@ -49,7 +49,7 @@ hexo.extend.generator.register('phoenix-tags', () => ({
   path: 'tags/index.html', layout: 'page', data: { title: '标签', type: 'tags', comments: false }
 }));
 hexo.extend.generator.register('phoenix-categories', () => ({
-  path: 'categories/index.html', layout: 'page', data: { title: '分类', type: 'categories', comments: false }
+  path: 'categories/index.html', layout: 'category-index', data: { title: '分类', type: 'categories', aside: false, comments: false }
 }));
 hexo.extend.generator.register('phoenix-category-redirect', () => {
   const target = encodeURI('/categories/skynet源码剖析/');

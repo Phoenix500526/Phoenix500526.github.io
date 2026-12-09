@@ -32,6 +32,7 @@
   }));
 
   const english = {
+    '推荐起读': 'Start here',
     '首页': 'Home', '分类': 'Categories', '归档': 'Archives', '关于我': 'About Me',
     '文章': 'Articles', '标签': 'Tags', '搜索': 'Search', '目录': 'Contents',
     '界面语言': 'Interface language', '网站导航': 'Site navigation',
@@ -93,6 +94,7 @@
     '上一页': 'Previous page', '下一页': 'Next page', '上一篇': 'Previous', '下一篇': 'Next'
   };
   const patterns = [
+    [/^全部 (\d+) 篇$/, (_, n) => `All ${n} ${n === '1' ? 'article' : 'articles'}`],
     [/^(\d+) 篇笔记 · 按发布日期$/, (_, n) => `${n} notes · By publication date`],
     [/^所属系列 · (.+) 源码阅读$/, (_, name) => `Series · ${name}`],
     [/^查看全部 (\d+) 篇 ([↓→])$/, (_, n, arrow) => `View all ${n} ${arrow}`],
@@ -123,7 +125,7 @@
     '.ph-text-link', '.ph-thread-local small', '.ph-diagram-foot', '.ph-read-link',
     '.ph-author-signature', '.ph-author-stats span', '.ph-topics h2', '.ph-widget-note',
     '.ph-topic small', '.ph-tags h2', '.ph-webinfo h2', '.ph-webinfo dt', '.ph-webinfo dd',
-    '.ph-breadcrumb > a:first-child', '.ph-series-entry', '.ph-mobile-toc',
+    '.ph-breadcrumb > a:first-child', '.ph-series-entry', '.ph-mobile-toc', '.ph-category-ui',
     '.ph-series-reading small', '.ph-article-footer > p', '#comments-title',
     '.ph-walk-heading', '.ph-walk-sign small', '.ph-footer > a',
     '#about-title', '.ph-about-bio', '.ph-about-motto', '.ph-about-links', '.about-ui',
